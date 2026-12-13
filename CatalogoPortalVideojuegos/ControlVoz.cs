@@ -23,7 +23,7 @@ namespace CatalogoPortalVideojuegos
     /// </summary>
     public sealed class ControlVoz : IDisposable
     {
-        private const float CONFIANZA_MINIMA = 0.55f;
+        private const float CONFIANZA_MINIMA = 0.60f;
         private static readonly CultureInfo Es = new("es-ES");
 
         private readonly SpeechRecognitionEngine motor;
@@ -155,6 +155,8 @@ namespace CatalogoPortalVideojuegos
         private void Motor_SpeechRecognitionRejected(object? sender, SpeechRecognitionRejectedEventArgs e)
         {
             if (hablando) return;
+            // Se ignoran los ruidos muy cortos (golpes, clics...) para no avisar sin que nadie haya hablado
+            if (e.Result?.Audio != null && e.Result.Audio.Duration < TimeSpan.FromMilliseconds(700)) return;
             NoReconocida?.Invoke(this, e.Result?.Text ?? "");
         }
 
