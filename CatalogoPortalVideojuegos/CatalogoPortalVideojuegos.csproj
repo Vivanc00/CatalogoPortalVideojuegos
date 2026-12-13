@@ -8,26 +8,19 @@
 		<UseWPF>true</UseWPF>
 	</PropertyGroup>
 
+	<!-- Carátulas de los juegos: el nombre del archivo se guarda en la columna Juegos.caratula -->
 	<ItemGroup>
-		<None Remove="Assets\rocket_league.png" />
-		<None Remove="Assets\silksong.png" />
-		<None Remove="Assets\valorant.png" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<Resource Include="Assets\rocket_league.png">
-			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
-		</Resource>
-		<Resource Include="Assets\silksong.png">
-			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
-		</Resource>
-		<Resource Include="Assets\valorant.png">
-			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
-		</Resource>
+		<None Remove="Assets\*.png" />
+		<Resource Include="Assets\*.png" />
 	</ItemGroup>
 
 	<ItemGroup>
 	  <PackageReference Include="MySql.Data" Version="26.10.0" />
+	  <PackageReference Include="System.Speech" Version="11.0.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Catalogo.Componentes\Catalogo.Componentes.csproj" />
 	</ItemGroup>
 
 </Project>
